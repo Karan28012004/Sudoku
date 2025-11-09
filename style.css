@@ -1,0 +1,137 @@
+body {
+    background: linear-gradient(135deg, #182d21 0%, #232c1f 100%);
+    color: #f7fff7;
+    font-family: "Poppins", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  
+  h1 {
+    font-size: 2.7rem;
+    font-weight: 700;
+    margin: 2.4rem auto 1.2rem auto;
+    color: #12d878;
+    letter-spacing: -1.5px;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0,32,25,0.35);
+  }
+  
+  #hint {
+    font-weight: 700;
+    font-size: 1.55rem;
+    margin-top: 1.4rem;
+    color: #e2ffe5;
+  }
+  
+  #ans {
+    display: inline-block;
+    margin-left: 0.85rem;
+    color: #65ff87;
+    font-weight: 700;
+    font-size: 1.47rem;
+  }
+  
+  div {
+    display: flex;
+    justify-content: center;
+  }
+  
+  #r0, #r1, #r2, #r3, #r4, #r5, #r6, #r7, #r8 {
+    margin-bottom: 0px;
+  }
+  
+  div div {
+    height: 52px;
+    width: 52px;
+    margin: 0px;
+    background: #22352c;
+    border: 2px solid #10a454;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.65rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(16,40,28,0.19);
+    transition: background 0.13s, box-shadow 0.13s, border-color 0.23s;
+    border-radius: 8px;
+    position: relative;
+    color: #fff;
+  }
+  
+  div div:hover, div div:focus {
+    background: #155227;
+    box-shadow: 0 6px 16px rgba(18,80,32,0.33);
+    border-color: #47ff98;
+  }
+  
+  /* Bold thicker borders for 3x3 blocks */
+  #r0 div, #r3 div, #r6 div {
+    border-top: 3px solid #2ae377;
+  }
+  #c00, #c10, #c20, #c30, #c40, #c50, #c60, #c70, #c80,
+  #c03, #c13, #c23, #c33, #c43, #c53, #c63, #c73, #c83,
+  #c06, #c16, #c26, #c36, #c46, #c56, #c66, #c76, #c86 {
+    border-left: 3px solid #2ae377;
+  }
+  
+  /* For filled cells (pre-generated) */
+  #done {
+    background: #065f35 !important;
+    color: #fff !important;
+    cursor: not-allowed;
+    font-size: 1.7rem;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(20,80,52,0.19);
+  }
+  
+  div div p {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    user-select: none;
+    transition: color 0.21s;
+  }
+  
+  div div p {
+    animation: popCell 0.33s;
+  }
+  @keyframes popCell {
+    0% {transform: scale(0.7); opacity: 0;}
+    60% {transform: scale(1.12); opacity: 1;}
+    100% {transform: scale(1); opacity: 1;}
+  }
+  
+  /* Responsive style for mobile */
+  @media (max-width: 750px) {
+    div div {
+      height: 32px;
+      width: 32px;
+      font-size: 1.22rem;
+      border-radius: 5px;
+    }
+    h1 { font-size: 1.4rem; margin: 0.8rem auto; }
+    #hint { font-size: 1.12rem; }
+    #ans { font-size: 1.08rem; }
+  }
+  
+  @media (max-width: 420px) {
+    div div { height: 19px; width: 19px; font-size: 0.82rem; }
+    h1 { font-size: 1rem; }
+    #hint { font-size: 0.87rem; }
+    #ans { font-size: 0.68rem; }
+  }
+  
+  /* Highlight the active cell */
+  div div.active {
+    border-color: #19f398 !important;
+    box-shadow: 0 2px 18px rgba(60,255,152,0.21);
+  }
+  
+  div div:focus {
+    outline: none;
+  }
+  
